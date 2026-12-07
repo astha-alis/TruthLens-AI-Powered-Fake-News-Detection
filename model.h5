@@ -1,1 +1,39 @@
+import tensorflow as tf
+import numpy as np
 
+# Load your original H5 model
+model = tf.keras.models.load_model("model.h5")
+
+# Display architecture
+model.summary()
+
+# Check input and output shapes
+print("Input Shape:", model.input_shape)
+print("Output Shape:", model.output_shape)
+
+# Prediction function
+def predict(data):
+
+    data = np.array(data, dtype=np.float32)
+
+    if data.shape != (5000,):
+        raise ValueError("Exactly 5000 features required")
+
+    data = data.reshape(1, 5000)
+
+    result = model.predict(data, verbose=0)
+
+    probability = float(result[0][0])
+
+    prediction = 1 if probability >= 0.5 else 0
+
+    print("Prediction:", prediction)
+    print("Probability:", probability)
+
+    return prediction
+
+
+# Save model
+model.save("trained_model.h5")
+
+print("H5 Model Loaded Successfully!")
